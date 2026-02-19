@@ -79,7 +79,7 @@ const galaxyParameters = {
   outsideColor: new THREE.Color(0x48b8b8),
 };
 
-const defaultHeartImages = Array.from({ length: 2 }, (_, i) => `images/img${i + 1}.jpg`);
+const defaultHeartImages = Array.from({ length: 2 }, (_, i) => `images/img${i + 1}.png`);
 
 const heartImages = [
   ...(window.dataCCD?.data?.heartImages || []),
@@ -587,10 +587,10 @@ scene.add(planet);
 
 //Ganti Deskripsi Planet
 const ringTexts = [
-  'Galaxy of love From ...',//untuk deskripsi planet layer 1
-  "I love you",//untuk deskripsi planet layer 2
-  "♡Happy Girlfriend day♡",//untuk deskripsi planet layer 3
-  "01/08/2025",//untuk deskripsi planet layer 4
+  "♡Happy Aniversery 17 Month♡",//untuk deskripsi planet layer 3
+  "I love you Fara Andara Sativa",//untuk deskripsi planet layer 2
+  'Galaxy of love From Davy',//untuk deskripsi planet layer 1
+  "20/02/2026",//untuk deskripsi planet layer 4
   ...(window.dataCCD && window.dataCCD.data.ringTexts ? window.dataCCD.data.ringTexts : [])
 ];
 
@@ -786,29 +786,29 @@ function animatePlanetSystem() {
 
 let galaxyAudio = null;
 
-function preloadGalaxyAudio() {
-  const audioSources = [
-   "https://www.youtube.com/watch?v=d4OMqGKBl6E&list=RDd4OMqGKBl6E&start_radio=1&ab_channel=ARS"
-  ];
+// function preloadGalaxyAudio() {
+//   const audioSources = [
+//    "https://www.youtube.com/watch?v=d4OMqGKBl6E&list=RDd4OMqGKBl6E&start_radio=1&ab_channel=ARS"
+//   ];
 
-  const randomIndex = Math.floor(Math.random() * audioSources.length);
-  const selectedSrc = audioSources[randomIndex];
+//   const randomIndex = Math.floor(Math.random() * audioSources.length);
+//   const selectedSrc = audioSources[randomIndex];
 
-  galaxyAudio = new Audio(selectedSrc);
-  galaxyAudio.loop = true;
-  galaxyAudio.volume = 1.0;
+//   galaxyAudio = new Audio(selectedSrc);
+//   galaxyAudio.loop = true;
+//   galaxyAudio.volume = 1.0;
 
-  galaxyAudio.preload = "auto";
-}
+//   galaxyAudio.preload = "auto";
+// }
 
-function playGalaxyAudio() {
-  if (galaxyAudio) {
-    galaxyAudio.play().catch(err => {
-      console.warn("Audio play blocked or delayed:", err);
-    });
-  }
-}
-preloadGalaxyAudio();
+// function playGalaxyAudio() {
+//   if (galaxyAudio) {
+//     galaxyAudio.play().catch(err => {
+//       console.warn("Audio play blocked or delayed:", err);
+//     });
+//   }
+// }
+// preloadGalaxyAudio();
 
 
 
@@ -1067,7 +1067,7 @@ function createHintText() {
   canvas.width = canvas.height = canvasSize;
   const context = canvas.getContext('2d');
   const fontSize = 50;
-  const text = 'Happy Girlfriend Day!';
+  const text = 'Happy Aniversary Day!';
   context.font = `bold ${fontSize}px Arial, sans-serif`;
   context.textAlign = 'center';
   context.textBaseline = 'middle';
@@ -1207,7 +1207,7 @@ function onCanvasClick(event) {
     introStarted = true;
     fadeInProgress = true;
     document.body.classList.add("intro-started");
-    playGalaxyAudio();
+    // playGalaxyAudio();
 
     startCameraAnimation();
 
